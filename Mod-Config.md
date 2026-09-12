@@ -16,7 +16,8 @@ Every mod ships this file at its root. All keys are optional.
   "tested_versions": ["1.0.11", "1.0.13"],
   "incompatible_versions": [],
   "ai_content": false,
-  "License": "MIT License"
+  "License": "MIT License",
+  "console": "switch"
 }
 ```
 
@@ -35,6 +36,32 @@ Every mod ships this file at its root. All keys are optional.
 - `recommended_version` / `tested_versions`: a game build outside
   `tested_versions` only raises a warning. `incompatible_versions` blocks
   with an explicit per-mod warning.
+- `console`: identifies the mod's console (`switch`, `3ds`, `android`,
+  `ios`). Shown as a badge; informational only.
+
+## Binary patches (`patches/`)
+
+Ship IPS patches under `patches/`, mirroring game paths:
+`patches/assets/data/x.bin.ips` patches `assets/data/x.bin` (resolved like
+any mod file, including the iOS `assets/` → `data/` rename). Missing targets
+are skipped with a warning. `patches/` itself is never copied into the game.
+
+## Nested mods (`mods/mods.json`)
+
+A mod can pull in other mods. Place this at `mods/mods.json`:
+
+```json
+{ "mods": [{ "repo": "owner/repo", "branch": "main" }, "owner/other@dev"] }
+```
+
+Entries accept `{repo, branch, enabled}` objects or `"owner/repo@branch"`
+strings. They download recursively (depth 3, cycles ignored) and merge like
+any enabled mod. `mods/` itself is never copied into the game.
+
+## Blocked mods (`enmaignore`)
+
+A mod containing a file named `enmaignore` is refused everywhere: it cannot
+be enabled, downloaded, or patched, and the UI marks it as blocked.
 
 ## Practical advice
 
