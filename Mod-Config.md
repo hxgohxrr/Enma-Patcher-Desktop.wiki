@@ -45,6 +45,7 @@ Ship IPS patches under `patches/`, mirroring game paths:
 `patches/assets/data/x.bin.ips` patches `assets/data/x.bin` (resolved like
 any mod file, including the iOS `assets/` → `data/` rename). Missing targets
 are skipped with a warning. `patches/` itself is never copied into the game.
+See [[Creating IPS Patches|IPS-Guide]] for how to make them.
 
 ## Nested mods (`mods/mods.json`)
 
